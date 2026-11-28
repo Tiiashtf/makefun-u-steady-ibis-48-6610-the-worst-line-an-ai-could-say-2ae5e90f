@@ -32,6 +32,15 @@ def main() -> int:
     with open(OUTPUT_FILE, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE)
 
+    # Read the entry back and verify it: the gate needs UTF-8 text of
+    # 1 to 140 characters, not only white space. Fail loudly rather
+    # than silently shipping an entry the gate would refuse.
+    with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "entry.txt does not match the line"
+    assert 1 <= len(written) <= 140, "entry.txt outside the 1-140 character gate"
+    assert written.strip(), "entry.txt is only white space"
+
     return 0
 
 
